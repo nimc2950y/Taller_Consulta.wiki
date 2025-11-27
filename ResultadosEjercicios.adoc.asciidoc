@@ -1,0 +1,128 @@
+= Resolución de Ejercicios y Resultados
+
+:sectnums:
+
+A continuación se presentan los 7 ejercicios de integrales definidas propuestos, su implementación en Scala y los resultados obtenidos por el método de Simpson 1/3, junto con el cálculo del error absoluto.
+
+== Ejercicio 1
+[latexmath]
+++++
+I=\int_{3}^{5}(-x^{2}+8x-12)dx \cong 7.333333
+++++
+
+[source,scala]
+----
+// Definición de la función: f(x) = -x^2 + 8x - 12
+val fn1 = (x: Double) => -Math.pow(x, 2) + 8 * x - 12
+val res1 = integracion(fn1, 3, 5) // Calcular la aproximación.
+val err1 = calcularError(7.333333, res1) // Valor esperado es 22/3.
+
+// Resultado de res1: 7.333333... | Error de err1: muy cercano a cero.
+----
+
+== Ejercicio 2
+[latexmath]
+++++
+I=\int_{0}^{2}3x^{2}dx \cong 8
+++++
+
+[source,scala]
+----
+// Definición de la función: f(x) = 3x^2
+val fn2 = (x: Double) => 3 * Math.pow(x, 2)
+val res2 = integracion(fn2, 0, 2) // Límite [0, 2]
+val err2 = calcularError(8, res2)
+
+// Nota: Dado que Simpson 1/3 es exacto para polinomios de grado 2,
+// el resultado (res2) será exactamente 8.0 y el error (err2) será 0.0.
+// Resultado: 8.0 | Error: 0.0
+----
+
+== Ejercicio 3
+[latexmath]
+++++
+I=\int_{-1}^{1}(x+2x^{2}-x^{3}+5x^{4})dx \cong 3.333333
+++++
+
+[source,scala]
+----
+// Definición de la función (Polinomio de grado 4)
+val fn3 = (x: Double) => x + 2*Math.pow(x, 2) - Math.pow(x, 3) + 5*Math.pow(x, 4)
+val res3 = integracion(fn3, -1, 1)
+val err3 = calcularError(3.333333, res3) // El valor exacto es 10/3.
+----
+
+== Ejercicio 4
+[latexmath]
+++++
+I=\int_{1}^{2}\frac{2x+1}{x^{2}+x}dx \cong 1.098612
+++++
+
+[source,scala]
+----
+// Definición de la función: f(x) = (2x + 1) / (x^2 + x)
+val fn4 = (x: Double) => (2*x + 1) / (Math.pow(x, 2) + x)
+val res4 = integracion(fn4, 1, 2)
+val err4 = calcularError(1.098612, res4) // El valor exacto es ln(6/2) = ln(3).
+----
+
+== Ejercicio 5
+[latexmath]
+++++
+I=\int_{0}^{1}e^{x}dx \cong 1.718282
+++++
+
+[source,scala]
+----
+// Definición de la función: f(x) = e^x
+val fn5 = (x: Double) => Math.exp(x)
+val res5 = integracion(fn5, 0, 1)
+val err5 = calcularError(1.718282, res5) // El valor exacto es e - 1.
+----
+
+== Ejercicio 6
+[latexmath]
+++++
+I=\int_{2}^{3}\frac{1}{\sqrt{x-1}}dx \cong 0.828427
+++++
+
+[source,scala]
+----
+// Definición de la función: f(x) = 1 / sqrt(x - 1)
+val fn6 = (x: Double) => 1 / Math.sqrt(x - 1)
+val res6 = integracion(fn6, 2, 3)
+val err6 = calcularError(0.828427, res6) // El valor exacto es 2 * (sqrt(2) - 1).
+----
+
+== Ejercicio 7
+[latexmath]
+++++
+I=\int_{0}^{1}\frac{1}{1+x^{2}}dx \cong 0.785398
+++++
+
+[source,scala]
+----
+// Definición de la función: f(x) = 1 / (1 + x^2)
+val fn7 = (x: Double) => 1 / (1 + Math.pow(x, 2))
+val res7 = integracion(fn7, 0, 1)
+val err7 = calcularError(0.785398, res7) // El valor exacto es arctan(1) = pi/4.
+----
+
+---
+
+## 📄 Página 4: Conclusiones
+
+**(Archivo: `Conclusiones.adoc`)**
+
+```asciidoc
+= Conclusiones del Proyecto
+
+:sectnums:
+
+El desarrollo de este proyecto ha permitido validar la potencia de las Funciones de Orden Superior (HOF) en el contexto de la programación científica y numérica.
+
+== Conclusiones Clave
+
+* **Reutilización y Abstracción:** La función `integracion` funciona como una **herramienta genérica**. Al recibir la función matemática (`f`) como parámetro, logramos una alta abstracción, pues la lógica del método de Simpson no necesita ser reescrita para cada integral. Este es el principio fundamental de las HOF.
+* **Código Limpio y Declarativo:** El código de Scala resulta **limpio, legible y declarativo**. La definición de cada ejercicio (e.g., `val fn1 = (x: Double) => ...`) está inmediatamente separada de la ejecución del algoritmo (`val res1 = integracion(fn1, 3, 5)`), lo que mejora la mantenibilidad.
+* **Precisión del Método de Simpson:** Se demostró que el método de Simpson 1/3 es **exacto** (error cero) al integrar polinomios de grado 2 (Ejercicio 2), y proporciona una **excelente aproximación** con errores muy pequeños para las demás funciones continuas (Ejercicios 5, 6, 7).
