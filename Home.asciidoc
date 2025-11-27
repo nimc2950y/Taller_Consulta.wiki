@@ -16,24 +16,22 @@ Este proyecto tiene como objetivo aplicar el concepto de *Funciones de Orden Sup
 El problema central es calcular aproximaciones de integrales definidas. Para esto, implementamos la regla de Simpson 1/3 y una función para calcular el error absoluto.
 
 === Fórmulas Clave
-
 .Integral Aproximada (Método de Simpson 1/3)
-[latexmath]
-++++
-\int_{a}^{b}f(x)dx \cong (b-a) \frac{f(a)+4f(\bar{x})+f(b)}{6}
-++++
-
+[literal]
+--
+∫[a, b] f(x) dx ≈ (b - a) * [f(a) + 4f(x̄) + f(b)] / 6
+--
 .Punto Medio
-[latexmath]
-++++
-\bar{x} = \frac{a+b}{2}
-++++
+[literal]
+--
+x̄ = (a + b) / 2
+--
 
 .Cálculo del Error Absoluto
-[latexmath]
-++++
-Error = |ValorEsperado - ValorObtenido|
-++++
+[literal]
+--
+Error = | ValorEsperado - ValorObtenido |
+--
 
 == 3. Implementación del Código Fuente
 El código completo que implementa las fórmulas anteriores se encuentra documentado en la página link:ImplementacionCodigo.adoc[Implementación del Código].
