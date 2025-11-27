@@ -1,10 +1,10 @@
-= Trabajo de Consulta: Funciones de Orden Superior (Higher Order Functions)
+= Trabajo de Consulta: Funciones de Orden Superior 
 
 :toc: left
-:toc-title: Contenidos del Proyecto
+:toc-title: Contenidos de la consulta
 :sectnums:
 
-Este proyecto tiene como objetivo aplicar el concepto de *Funciones de Orden Superior (HOF)* en Scala para implementar algoritmos de integración numérica.
+Esta consulta tiene como objetivo aplicar el concepto de *Funciones de Orden Superior* en Scala para implementar algoritmos de integración numérica.
 
 == 1. Objetivos del Proyecto
 
