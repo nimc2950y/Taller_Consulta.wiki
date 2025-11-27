@@ -4,7 +4,7 @@
 
 El núcleo del proyecto es el uso de **Funciones de Orden Superior (HOF)**. La función `integracion` es una HOF porque no trabaja con un valor, sino que recibe otra función (`f`) como parámetro y la utiliza internamente. Esto permite una herramienta de integración **genérica** y reutilizable.
 
-== 3.1. Función Principal (Método de Simpson 1/3)
+==  Función Principal (Método de Simpson 1/3)
 
 [source,scala]
 ----
@@ -29,7 +29,7 @@ def integracion(f: Double => Double, a: Double, b: Double): Double = {
 ----
 
 
-== 3.2. Función de Cálculo de Error
+==  Función de Cálculo de Error
 
 Esta función auxiliar es crucial para evaluar la precisión del algoritmo de Simpson 1/3.
 
