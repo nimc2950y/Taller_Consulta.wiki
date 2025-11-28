@@ -4,73 +4,57 @@
 
 A continuación se presentan los 7 ejercicios de integrales definidas propuestos, su implementación en Scala y los resultados obtenidos por el método de Simpson 1/3, junto con el cálculo del error absoluto.
 
+
 == Ejercicio 1
-[latexmath]
-++++
-I=\int_{3}^{5}(-x^{2}+8x-12)dx \cong 7.333333
-++++
+∫[3, 5] (-x² + 8x - 12) dx ≈ 7.333333
 
 [source,scala]
 ----
 // Definición de la función: f(x) = -x^2 + 8x - 12
 val fn1 = (x: Double) => -Math.pow(x, 2) + 8 * x - 12
-val res1 = integracion(fn1, 3, 5) // Calcular la aproximación.
-val err1 = calcularError(7.333333, res1) // Valor esperado es 22/3.
-
-// Resultado de res1: 7.333333... | Error de err1: muy cercano a cero.
+val res1 = integracion(fn1, 3, 5) // Cálculo de la integral en el intervalo [3, 5].
+val err1 = calcularError(7.333333, res1) // El valor exacto es 22/3.
+// Resultado: 7.333333... | Error: muy cercano a cero.
 ----
 
 == Ejercicio 2
-[latexmath]
-++++
-I=\int_{0}^{2}3x^{2}dx \cong 8
-++++
+∫[0, 2] 3x² dx ≈ 8
 
 [source,scala]
 ----
-// Definición de la función: f(x) = 3x^2
+// Definición de la función: f(x) = 3x^2 (Polinomio de grado 2)
 val fn2 = (x: Double) => 3 * Math.pow(x, 2)
-val res2 = integracion(fn2, 0, 2) // Límite [0, 2]
+val res2 = integracion(fn2, 0, 2)
 val err2 = calcularError(8, res2)
 
-// Nota: Dado que Simpson 1/3 es exacto para polinomios de grado 2,
-// el resultado (res2) será exactamente 8.0 y el error (err2) será 0.0.
+// Nota: Simpson 1/3 es exacto para polinomios de grado 2, por lo que el error es 0.0.
 // Resultado: 8.0 | Error: 0.0
 ----
 
 == Ejercicio 3
-[latexmath]
-++++
-I=\int_{-1}^{1}(x+2x^{2}-x^{3}+5x^{4})dx \cong 3.333333
-++++
+∫[-1, 1] (x + 2x² - x³ + 5x⁴) dx ≈ 3.333333
 
 [source,scala]
 ----
-// Definición de la función (Polinomio de grado 4)
+// Definición de la función: Polinomio de grado 4
 val fn3 = (x: Double) => x + 2*Math.pow(x, 2) - Math.pow(x, 3) + 5*Math.pow(x, 4)
 val res3 = integracion(fn3, -1, 1)
-val err3 = calcularError(3.333333, res3) // El valor exacto es 10/3.
+val err3 = calcularError(3.333333, res3) // El valor esperado es 10/3.
 ----
 
 == Ejercicio 4
-[latexmath]
-++++
-I=\int_{1}^{2}\frac{2x+1}{x^{2}+x}dx \cong 1.098612
-++++
+∫[1, 2] (2x + 1) / (x² + x) dx ≈ 1.098612
 
 [source,scala]
 ----
 // Definición de la función: f(x) = (2x + 1) / (x^2 + x)
 val fn4 = (x: Double) => (2*x + 1) / (Math.pow(x, 2) + x)
 val res4 = integracion(fn4, 1, 2)
-val err4 = calcularError(1.098612, res4) // El valor exacto es ln(6/2) = ln(3).
+val err4 = calcularError(1.098612, res4) // El valor exacto es ln(3).
 ----
 
 == Ejercicio 5
-[latexmath]
-++++
-I=\int_{0}^{1}e^{x}dx \cong 1.718282
-++++
+∫[0, 1] eˣ dx ≈ 1.718282
 
 [source,scala]
 ----
@@ -81,37 +65,23 @@ val err5 = calcularError(1.718282, res5) // El valor exacto es e - 1.
 ----
 
 == Ejercicio 6
-[latexmath]
-++++
-I=\int_{2}^{3}\frac{1}{\sqrt{x-1}}dx \cong 0.828427
-++++
+∫[2, 3] 1 / sqrt(x - 1) dx ≈ 0.828427
 
 [source,scala]
 ----
 // Definición de la función: f(x) = 1 / sqrt(x - 1)
 val fn6 = (x: Double) => 1 / Math.sqrt(x - 1)
 val res6 = integracion(fn6, 2, 3)
-val err6 = calcularError(0.828427, res6) // El valor exacto es 2 * (sqrt(2) - 1).
+val err6 = calcularError(0.828427, res6) // El valor exacto es 2*(sqrt(2) - 1).
 ----
 
 == Ejercicio 7
-[latexmath]
-++++
-I=\int_{0}^{1}\frac{1}{1+x^{2}}dx \cong 0.785398
-++++
+∫[0, 1] 1 / (1 + x²) dx ≈ 0.785398
 
 [source,scala]
 ----
 // Definición de la función: f(x) = 1 / (1 + x^2)
 val fn7 = (x: Double) => 1 / (1 + Math.pow(x, 2))
 val res7 = integracion(fn7, 0, 1)
-val err7 = calcularError(0.785398, res7) // El valor exacto es arctan(1) = pi/4.
+val err7 = calcularError(0.785398, res7) // El valor exacto es pi/4.
 ----
-
----
-
-
-
-
-
-
